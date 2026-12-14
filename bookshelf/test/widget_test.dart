@@ -1,14 +1,19 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:bookshelf/main.dart';
 
 void main() {
-  testWidgets('HomeScreen shows demo catalog', (WidgetTester tester) async {
-    await tester.pumpWidget(const BookShelfApp());
+  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
+    await tester.pumpWidget(const MyApp());
 
-    expect(find.text('Моя библиотека'), findsOneWidget);
-    expect(find.text('Книг: 8'), findsOneWidget);
-    expect(find.text('Этюд в багровых тонах'), findsOneWidget);
-    expect(find.text('А. К. Дойл, 2017'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
+    expect(find.text('1'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pump();
+
+    expect(find.text('0'), findsNothing);
+    expect(find.text('1'), findsOneWidget);
   });
 }
