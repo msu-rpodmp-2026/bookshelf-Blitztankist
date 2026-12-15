@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_print
+
 enum ReadingStatus {
   planned('Запланирована', 0),
   reading('Читаю', 1),

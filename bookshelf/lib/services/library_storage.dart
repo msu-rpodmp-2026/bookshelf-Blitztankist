@@ -1,3 +1,5 @@
+// ignore_for_file: avoid_print
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -38,7 +40,7 @@ class LibraryStorage {
 
   Future<void> save(List<Book> books) async {
     await Directory(directory).create(recursive: true);
-    final json = JsonEncoder.withIndent('  ')
+    final json = const JsonEncoder.withIndent('  ')
         .convert(books.map((b) => b.toJson()).toList());
     final tmp = File('$_jsonPath.tmp');
     await tmp.writeAsString(json);
