@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/book.dart';
-import '../widgets/book_tile.dart';
+import '../widgets/book_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -90,7 +90,10 @@ class HomeScreen extends StatelessWidget {
           ? const Center(child: Text('Каталог пуст'))
           : ListView.builder(
               itemCount: books.length,
-              itemBuilder: (context, index) => BookTile(book: books[index]),
+              itemBuilder: (context, index) => BookCard(
+                book: books[index],
+                onTap: () {},
+              ),
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
