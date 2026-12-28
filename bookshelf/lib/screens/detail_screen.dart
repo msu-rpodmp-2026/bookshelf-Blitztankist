@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import '../models/book.dart';
 
-class DetailScreen extends StatelessWidget{
+class DetailScreen extends StatelessWidget {
   final Book book;
   const DetailScreen({super.key, required this.book});
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
     return Scaffold(
@@ -14,28 +14,25 @@ class DetailScreen extends StatelessWidget{
       body: ListView(
         children: [
           _cover(context),
-
           Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(book.title, style: theme.textTheme.headlineSmall),
-                const SizedBox(height: 4),
-                Text('${book.author}, ${book.year}',
-                style: theme.textTheme.bodyMedium),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final genre in book.genres)
-                      Chip(label: Text(genre)),
-                  ],
-                )
-              ],
-            )
-          ),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(book.title, style: theme.textTheme.headlineSmall),
+                  const SizedBox(height: 4),
+                  Text('${book.author}, ${book.year}',
+                      style: theme.textTheme.bodyMedium),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final genre in book.genres) Chip(label: Text(genre)),
+                    ],
+                  )
+                ],
+              )),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
@@ -43,10 +40,10 @@ class DetailScreen extends StatelessWidget{
               children: [
                 _stat(context, Icons.menu_book_outlined, '${book.pages} стр.'),
                 _stat(context, Icons.schedule,
-                '${book.readingHours.toStringAsFixed(1)} ч.'),
+                    '${book.readingHours.toStringAsFixed(1)} ч.'),
                 _stat(context, Icons.flag_outlined, book.status.label),
                 _stat(context, Icons.star_outline,
-                book.isRated ? book.rating!.toStringAsFixed(1) : '-'),
+                    book.isRated ? book.rating!.toStringAsFixed(1) : '-'),
               ],
             ),
           ),
@@ -101,10 +98,10 @@ class DetailScreen extends StatelessWidget{
               decoration: BoxDecoration(
                 color: scheme.primary.withOpacity(0.85),
                 borderRadius: BorderRadius.circular(6),
-            ),
-            child: Text(
-              '${book.year}',
-              style: TextStyle(color: scheme.onPrimary),
+              ),
+              child: Text(
+                '${book.year}',
+                style: TextStyle(color: scheme.onPrimary),
               ),
             ),
           ),
@@ -112,6 +109,7 @@ class DetailScreen extends StatelessWidget{
       ),
     );
   }
+
   Widget _stat(BuildContext context, IconData icon, String label) {
     final theme = Theme.of(context);
     return Column(

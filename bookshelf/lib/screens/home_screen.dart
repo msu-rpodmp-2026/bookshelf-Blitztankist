@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
 import '../models/book.dart';
+import '../screens/detail_screen.dart';
 import '../widgets/book_card.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  final VoidCallback onToggleTheme;
+  const HomeScreen({super.key, required this.onToggleTheme});
 
   List<Book> get _demoBooks => [
         Book(
@@ -80,6 +82,11 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Моя библиотека'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.brightness_6),
+            tooltip: 'Светлая / тёмная тема',
+            onPressed: onToggleTheme,
+          ),
           Padding(
             padding: const EdgeInsets.only(right: 16),
             child: Center(child: Text('Книг: ${books.length}')),
@@ -92,7 +99,12 @@ class HomeScreen extends StatelessWidget {
               itemCount: books.length,
               itemBuilder: (context, index) => BookCard(
                 book: books[index],
-                onTap: () {},
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => DetailScreen(book: books[index]),
+                  ),
+                ),
               ),
             ),
       floatingActionButton: FloatingActionButton(

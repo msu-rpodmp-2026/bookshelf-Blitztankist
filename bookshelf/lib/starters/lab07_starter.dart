@@ -42,7 +42,11 @@ class Book {
 
 const List<Book> demoBooks = <Book>[
   Book(title: 'Основы Dart', author: 'С. А. Чернышев', year: 2024, pages: 521),
-  Book(title: 'Flutter на практике', author: 'Ф. Заметти', year: 2020, pages: 328),
+  Book(
+      title: 'Flutter на практике',
+      author: 'Ф. Заметти',
+      year: 2020,
+      pages: 328),
   Book(title: 'Базы данных', author: 'В. П. Агальцов', year: 2021, pages: 349),
 ];
 
@@ -55,18 +59,18 @@ class NotDoneYet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    height: height,
-    margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-    decoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(8),
-      border: Border.all(
-        color: Theme.of(context).colorScheme.outlineVariant,
-      ),
-    ),
-    alignment: Alignment.center,
-    child: Text('TODO: $what'),
-  );
+        height: height,
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            color: Theme.of(context).colorScheme.outlineVariant,
+          ),
+        ),
+        alignment: Alignment.center,
+        child: Text('TODO: $what'),
+      );
 }
 
 // ===========================================================================
@@ -215,24 +219,24 @@ class DetailScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(book.title, overflow: TextOverflow.ellipsis)),
       body: ListView(
-        children: <Widget>[
+        children: const <Widget>[
           // TODO 3.1: Stack — обложка на всю ширину, поверх неё
           //           Positioned(right: 8, top: 8) с полупрозрачной
           //           меткой года.
-          const NotDoneYet('обложка со Stack и Positioned', height: 160),
+          NotDoneYet('обложка со Stack и Positioned', height: 160),
 
           // TODO 3.2: название, автор, метки жанров.
 
           // TODO 3.3: Row с четырьмя характеристиками
           //           (объём, время чтения, состояние, оценка)
           //           и MainAxisAlignment.spaceEvenly.
-          const NotDoneYet('строка характеристик', height: 60),
+          NotDoneYet('строка характеристик', height: 60),
 
           // TODO 3.4: описание — несколько строк текста-заглушки.
 
           // TODO 3.5: внизу две кнопки: FilledButton «Отметить прочитанной»
           //           и OutlinedButton «Редактировать».
-          const NotDoneYet('кнопки действий', height: 60),
+          NotDoneYet('кнопки действий', height: 60),
         ],
       ),
     );
